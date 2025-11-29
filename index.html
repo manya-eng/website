@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вязаные изделия — магазин</title>
+
+    <style>
+        /* Общий фон страницы */
+    body {
+        font-family: Arial, sans-serif;
+        background-image: url('images/fon.jpg'); /* путь к картинке */
+    background-repeat: no-repeat;            /* не повторять */
+    background-size: cover;                  /* растянуть на весь экран */
+    background-position: center center;      /* выровнять по центру */
+        margin: 0;
+        padding: 0;
+        color: #fff;
+        overflow-x: hidden;
+    }
+
+   /* Заголовок в морозных оттенках с фиолетовой обводкой */
+header h1 {
+    font-size: 3em; /* размер заголовка */
+    font-weight: bold;
+    text-align: center;
+    background: linear-gradient(90deg, #00cfff, #0099ff, #e0f7ff); /* морозный градиент */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent; /* текст берёт цвет градиента */
+    
+    /* Обводка фиолетовым */
+    -webkit-text-stroke: 2px #8000ff; /* толщина и цвет обводки */
+    text-shadow:
+        0 0 5px #a0cfff, /* сияние ледяное */
+        0 0 10px #ccefff,
+        0 0 15px #d0f0ff;
+    
+    animation: sparkleIce 2s infinite alternate; /* мерцание */
+    margin: 0;
+}
+
+@keyframes sparkleIce {
+    0% { text-shadow: 0 0 5px #a0cfff, 0 0 10px #ccefff, 0 0 15px #d0f0ff; }
+    50% { text-shadow: 0 0 10px #33f, 0 0 15px #ccf9ff, 0 0 20px #ddfaff; }
+    100% { text-shadow: 0 0 5px #a0cfff, 0 0 10px #ccefff, 0 0 15px #d0f0ff; }
+    }
+	
+	@keyframes glow {
+    0% { box-shadow: 0 0 5px #ff0000; background-color: #e53935; }
+    25% { box-shadow: 0 0 10px #ffeb3b; background-color: #f44336; }
+    50% { box-shadow: 0 0 15px #4caf50; background-color: #e53935; }
+    75% { box-shadow: 0 0 10px #ffeb3b; background-color: #f44336; }
+    100% { box-shadow: 0 0 5px #ff0000; background-color: #e53935; }
+}
+
+.products {
+    display: flex;           /* горизонтальный ряд */
+    gap: 20px;               /* расстояние между карточками */
+    padding: 20px;
+    overflow-x: auto;        /* горизонтальный скролл, если не помещаются */
+    scrollbar-width: thin;   /* для Firefox */
+}
+
+.products::-webkit-scrollbar {
+    height: 8px;             /* высота скроллбара */
+}
+
+.products::-webkit-scrollbar-thumb {
+    background-color: #b764e7; /* цвет скроллбара */
+    border-radius: 4px;
+}
+    /* Карточки товаров */
+    .product-card {
+    flex: 0 0 250px;  /* фиксированная ширина 250px, не сжимается и не растягивается */
+    background: #f0f8ff;
+    border-radius: 10px;
+    box-shadow: 0 0 8px #ccc;
+    padding: 15px;
+    text-align: center;
+    color: #000;
+    max-width: 250px;       /* фиксированная максимальная ширина */
+    margin: auto;           /* выравнивание в сетке */
+}
+
+.product-card img {
+   width: 100%; /* под ширину карточки */
+    height: auto;
+    border-radius: 8px;
+}
+
+    /* Кнопки */
+    .product-card button {
+        background: #e53935;  /* базовый цвет кнопки */
+    color: #fff;
+    border: none;
+    padding: 12px 18px;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+
+    animation: glow 2s infinite; /* мерцание */
+}
+
+    .product-card button:hover {
+       animation: glow 1s infinite; /* быстрее мерцает при наведении */
+    }
+
+    /* Модальное окно */
+    .modal-content {
+        background: #f0f8ff; /* светлый фон */
+        border-radius: 10px;
+        padding: 20px;
+        position: relative;
+        color: #000;
+    }
+/* --- Адаптивность для планшетов --- */
+@media screen and (max-width: 900px) {
+    .products {
+        flex-wrap: wrap;           
+        justify-content: center;   
+        overflow-x: hidden;        
+    }
+    .product-card {
+        flex: 0 0 45%;             
+        margin-bottom: 20px;       
+    }
+}
+
+/* --- Адаптивность для телефонов --- */
+@media screen and (max-width: 600px) {
+    .products {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .product-card {
+        flex: 0 0 90%;             
+        margin-bottom: 15px;       
+    }
+    header h1 { 
+        font-size: 1.8em; /* меньше заголовок для мобильных */
+    }
+    .product-card button {
+        font-size: 14px;   
+        padding: 8px 12px; 
+    }
+
+/* --- Модальное окно на маленьких экранах --- */
+.modal-content {
+    width: 90%;       
+    max-width: 400px; 
+    margin: auto;     
+}
+    /* Фон модального затемнения */
+    .modal {
+        background: rgba(0,0,0,0.7);
+    }
+
+    /* Карусель картинок */
+    .carousel img {
+        border-radius: 10px;
+		
+		
+    }
+	
+	
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Барбарис — вязаные изделия</h1>
+	
+</header>
+
+<div class="products">
+
+    <!-- 🔽 Карточка товара (копируй и добавляй новые) -->
+    <div class="product-card" data-name="Дед Мороз" data-price="800" data-images="images/moroz1.jpeg,images/moroz2.jpeg,images/moroz3.jpeg" data-description="Новогодний кулек в виде Деда Мороза">
+        <img src="images/moroz1.jpeg" alt="">
+        <h3>Дед Мороз</h3>
+        <p>Новогодний кулек</p>
+        <strong>800 ₽</strong><br>
+        <button class="buy-btn">Купить</button>
+    </div>
+
+    <div class="product-card" data-name="Снегурочка" data-price="900" data-images="images/snowgirl1.jpeg,images/snowgirl2.jpeg,images/snowgirl3.jpeg" data-description="Новогодний кулек в виде снегурочки, не только станет украшением интерьера, но и станет новогодним подарком для его обладателя">
+        <img src="images/snowgirl1.jpeg" alt="">
+        <h3>Снегурочка</h3>
+        <p>Новогодний кулек</p>
+        <strong>900 ₽</strong><br>
+        <button class="buy-btn">Купить</button>
+    </div>
+	
+	<div class="product-card" data-name="Вязаный костюм" data-price="2000" data-images="images/costume1.jpeg,images/costume2.jpeg,images/costume3.jpeg,images/costume4.jpeg,images/costume5.jpeg" data-description="Вязаный костюм для грудничков, выполненный вручную из гипоаллергенной пряжи.">
+        <img src="images/costume1.jpeg" alt="">
+        <h3>Вязаный костюм</h3>
+        <p>Вязаный костюм для грудничков</p>
+        <strong>2000 ₽</strong><br>
+        <button class="buy-btn">Купить</button>
+    </div>
+
+</div>
+
+
+<!-- ❗ Модальное окно -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <span class="close-btn" id="close">&times;</span>
+
+        <!-- Карусель -->
+        <div class="carousel" id="carousel"></div>
+        <div class="carousel-buttons">
+            <button id="prev">← Назад</button>
+            <button id="next">Вперед →</button>
+        </div>
+
+        <!-- Данные товара -->
+        <h2 id="modal-title"></h2>
+        <p id="modal-description"></p>
+        <h3 id="modal-price"></h3>
+
+        <!-- 👉 Здесь можешь прописать ссылку на оплату/форму/telegram -->
+        <button id="buy-final" style="width:100%;margin-top:10px;background:#b764e7;color:#fff;border:none;padding:15px;border-radius:6px;font-size:18px;">
+            Купить
+        </button>
+    </div>
+</div>
+
+
+<script>
+    const buttons = document.querySelectorAll(".buy-btn");
+    const modal = document.getElementById("modal");
+    const closeModal = document.getElementById("close");
+
+    let currentSlide = 0;
+    let images = [];
+
+    buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+            const card = btn.closest(".product-card");
+            const name = card.dataset.name;
+            const price = card.dataset.price;
+            const description = card.dataset.description;
+            images = card.dataset.images.split(",");
+
+            document.getElementById("modal-title").innerText = name;
+            document.getElementById("modal-price").innerText = price + " ₽";
+            document.getElementById("modal-description").innerText = description;
+
+            updateCarousel();
+            modal.style.display = "flex";
+        });
+    });
+
+    document.getElementById("prev").onclick = () => {
+        currentSlide = (currentSlide - 1 + images.length) % images.length;
+        updateCarousel();
+    };
+
+    document.getElementById("next").onclick = () => {
+        currentSlide = (currentSlide + 1) % images.length;
+        updateCarousel();
+    };
+
+    const updateCarousel = () => {
+        const carousel = document.getElementById("carousel");
+        carousel.innerHTML = `<img src="${images[currentSlide]}" alt="">`;
+    };
+
+    closeModal.addEventListener("click", () => modal.style.display = "none");
+    window.onclick = e => { if (e.target === modal) modal.style.display = "none"; };
+	
+	// Автосмена изображений при наведении на карточку
+document.querySelectorAll(".product-card").forEach(card => {
+    const img = card.querySelector("img");
+    const images = card.dataset.images.split(",");
+    let index = 0;
+    let interval;
+
+    card.addEventListener("mouseenter", () => {
+        interval = setInterval(() => {
+            index = (index + 1) % images.length;
+            img.src = images[index];
+        }, 800); // скорость пролистывания — 0.8 сек
+    });
+
+    card.addEventListener("mouseleave", () => {
+        clearInterval(interval);
+        index = 0;
+        img.src = images[0]; // возвращаем первую картинку
+    });
+});
+
+// Действие кнопки купить
+document.getElementById("buy-final").onclick = () => {
+    window.location.href = "https://t.me/Barbaris26";
+};
+</script>
+<!-- ❄️ Падающий снег -->
+<div class="snowflake">*</div>
+<div class="snowflake">*</div>
+<div class="snowflake">*</div>
+<div class="snowflake">*</div>
+<div class="snowflake">*</div>
+<div class="snowflake">*</div>
+
+<style>
+.snowflake {
+    position: fixed;
+    top: -10px;
+    color: #fff;
+    font-size: 1.2em;
+    user-select: none;
+    z-index: 9999;
+    pointer-events: none;
+    animation-name: fall;
+    animation-duration: 10s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+.snowflake:nth-child(1) { left: 10%; animation-duration: 8s; font-size: 1em; }
+.snowflake:nth-child(2) { left: 25%; animation-duration: 12s; font-size: 1.5em; }
+.snowflake:nth-child(3) { left: 40%; animation-duration: 9s; font-size: 1.2em; }
+.snowflake:nth-child(4) { left: 55%; animation-duration: 11s; font-size: 1em; }
+.snowflake:nth-child(5) { left: 70%; animation-duration: 13s; font-size: 1.3em; }
+.snowflake:nth-child(6) { left: 85%; animation-duration: 10s; font-size: 1.1em; }
+
+@keyframes fall {
+    0% { transform: translateY(-10px); opacity: 1; }
+    100% { transform: translateY(110vh); opacity: 0; }
+}
+</style>
+</body>
+</html>
